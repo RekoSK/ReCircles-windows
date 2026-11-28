@@ -6,25 +6,14 @@ Native Windows recreation of **ReCircles (Linux)**. It isn't a 1:1 port because 
 
 I surely want to optimize this port even more tho, because thats my main focus - make something fast, but good looking too.
 
+## Install the Windows beta
+
+Download [v0.2.2-beta](https://github.com/RekoSK/ReCircles-windows/releases/tag/v0.2.2-beta) and run the setup wizard. This version fixes crashes when opening apps, files, or folders, lets you bind Alt+Tab without running ReCircles as administrator, and only records folders you actually open in Last 7 Opened (right-click or Alt+Enter).
+
 ## Main differences between Windows and Linux versions
 
-*Bold features are the ones which should get implemented into the other port (sooner or later)*
-
-Linux:
-
-- Has a Wifi/Bluetooth menu
-
-Windows:
-
-- **Has a better customization**
-
-- Has an installer
-
-- Has a daemon which listens for the keybinds 
-
-- Has a native clipboard menu, even for pictures
-
-*And probably more, but I genuinely don't remember everything and I'm not using AI for this file :D...*
+- Windows has a setup wizard, optional submenu DLLs, a tray daemon for global keybinds, and a release updater. Its own clipboard history supports text, files, and images when the Clipboard submenu is installed.
+- Linux has Wi-Fi and Bluetooth menus. Linux 1.1.0 also has a Clipboard menu, but it uses `cliphist` and `wl-clipboard`. On Linux, bind launcher shortcuts in your Wayland compositor.
 
 ## Featuring and technical parameters
 
@@ -59,9 +48,7 @@ Stored in `%LOCALAPPDATA%\recircles\recircles.json` (plus `themes/`, `menus/`, `
 
 ### Documentation
 
-[You can find the documentation here.](docs.rekosk.dev/recircles) It is aiming mostly on the Linux configuration *(for now)*, but **everything should be crossplatform** - the only thing that really won't be right are the **directory paths**.
-
-*Full documentation for Windows is planned in the near future.*
+See the [ReCircles docs](https://docs.rekosk.dev/recircles). The Linux examples use a different config location and CLI syntax. On Windows, run `recircles.exe --run settings` to open Settings, `recircles.exe add <file>` to import a theme or menu, or `recircles.exe update --check` to check for updates from the install directory.
 
 ## Build (Native Visual Studio MSVC)
 
