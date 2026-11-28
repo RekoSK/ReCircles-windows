@@ -48,7 +48,7 @@ Stored in `%LOCALAPPDATA%\recircles\recircles.json` (plus `themes/`, `menus/`, `
 
 ### Documentation
 
-See the [ReCircles docs](https://docs.rekosk.dev/recircles). The Linux examples use a different config location and CLI syntax. On Windows, run `recircles.exe --run settings` to open Settings, `recircles.exe add <file>` to import a theme or menu, or `recircles.exe update --check` to check for updates from the install directory.
+See the [Windows setup guide](https://docs.rekosk.dev/recircles/getting-started/windows) for installation, shortcuts, and update settings. The Linux examples use a different config location and CLI syntax. On Windows, run `recircles.exe --run settings` to open Settings, `recircles.exe add <file>` to import a theme or menu, or `recircles.exe update --check` to check for updates from the install directory.
 
 ## Build (Native Visual Studio MSVC)
 
