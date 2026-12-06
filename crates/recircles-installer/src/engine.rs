@@ -238,6 +238,8 @@ pub fn execute_install(
     fs::create_dir_all(&submenus_dir)
         .map_err(|e| format!("Cannot create {}: {e}", submenus_dir.display()))?;
 
+    install_documents(&opts.install_dir)?;
+
     let read_artifact = |name: &str, embedded: &'static [u8]| -> std::borrow::Cow<'static, [u8]> {
         if let Some(cb) = override_payload
             && let Some(bytes) = cb(name)
@@ -478,6 +480,8 @@ where
     fs::create_dir_all(&submenus_dir)
         .map_err(|e| format!("Cannot create {}: {e}", submenus_dir.display()))?;
 
+    install_documents(&install_dir)?;
+
     let read_artifact = |name: &str, embedded: &'static [u8]| -> std::borrow::Cow<'static, [u8]> {
         if let Some(cb) = override_payload
             && let Some(bytes) = cb(name)
@@ -591,6 +595,16 @@ where
     })
 }
 
+fn install_documents(install_dir: &Path) -> Result<(), String> {
+    let licenses = install_dir.join("LICENSES");
+    fs::create_dir_all(&licenses)
+        .map_err(|e| format!("Cannot create {}: {e}", licenses.display()))?;
+    for &(relative, bytes) in payload::DOCUMENTS {
+        atomic_write(&install_dir.join(relative), bytes)?;
+    }
+    Ok(())
+}
+
 pub fn execute_uninstall(install_dir: &Path, config_dir: &Path, purge_config: bool) -> Result<(), String> {
     #[cfg(windows)]
     {
@@ -599,6 +613,12 @@ pub fn execute_uninstall(install_dir: &Path, config_dir: &Path, purge_config: bo
         std::thread::sleep(std::time::Duration::from_millis(120));
         win_sys::remove_windows_integration();
     }
+
+    for &(relative, _) in payload::DOCUMENTS {
+        let _ = fs::remove_file(install_dir.join(relative));
+    }
+    // Preserve any other documents the user placed here.
+    let _ = fs::remove_dir(install_dir.join("LICENSES"));
 
     let sub_dir = install_dir.join("submenus");
     if sub_dir.exists() {

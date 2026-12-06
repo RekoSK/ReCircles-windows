@@ -220,6 +220,23 @@ fn emit_embedded_payload(out_dir: &Path, ws_root: &Path) {
     let require = env::var("RECIRCLES_REQUIRE_PAYLOAD").as_deref() == Ok("1");
 
     let mut code = String::new();
+    let mut documents = vec![ws_root.join("README.md"), ws_root.join("LICENSE")];
+    let licenses = ws_root.join("LICENSES");
+    println!("cargo:rerun-if-changed={}", licenses.display());
+    for entry in fs::read_dir(&licenses).expect("read release licenses") {
+        let path = entry.expect("read notice entry").path();
+        assert!(path.is_file(), "expected a notice file at {}", path.display());
+        documents.push(path);
+    }
+    documents.sort();
+    code.push_str("pub const DOCUMENTS: &[(&str, &[u8])] = &[\n");
+    for path in documents {
+        let relative = path.strip_prefix(ws_root).unwrap().to_str().unwrap().replace('\\', "/");
+        println!("cargo:rerun-if-changed={}", path.display());
+        code.push_str(&format!("    ({relative:?}, include_bytes!({:?})),\n", path));
+    }
+    code.push_str("];\n");
+
     let mut embedded_count = 0usize;
 
     for (sym, filename) in ARTIFACTS {
