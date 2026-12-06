@@ -102,3 +102,5 @@ Once finished, the compiled binaries and installer are staged in `target\dist\`:
 ReCircles is licensed under the [GNU General Public License, version 3.0 only](LICENSE).
 
 Copyright © 2026 Andrej "Reko" Revák.
+
+Third-party license texts and copyright notices are included in [LICENSES](LICENSES/README.md).
